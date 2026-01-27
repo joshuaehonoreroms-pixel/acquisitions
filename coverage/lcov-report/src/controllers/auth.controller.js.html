@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">12.76% </span>
+                <span class="strong">11.11% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>12/94</span>
+                <span class='fraction'>12/108</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">12.76% </span>
+                <span class="strong">11.11% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/94</span>
+                <span class='fraction'>12/108</span>
             </div>
         
             
@@ -157,7 +157,21 @@
 <a name='L92'></a><a href='#L92'>92</a>
 <a name='L93'></a><a href='#L93'>93</a>
 <a name='L94'></a><a href='#L94'>94</a>
-<a name='L95'></a><a href='#L95'>95</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -200,8 +214,22 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -252,20 +280,20 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import logger from '#config/logger.js';
-import {signupSchema, signInSchema} from '#validations/auth.validation.js';
-import {formatValidationError} from '#utils/format.js';
-import {createUser, authenticateUser} from '#services/auth.service.js';
-import {jwttoken} from '#utils/jwt.js';
-import {cookies} from '#utils/cookies.js';
+import { signupSchema, signInSchema } from '#validations/auth.validation.js';
+import { formatValidationError } from '#utils/format.js';
+import { createUser, authenticateUser } from '#services/auth.service.js';
+import { jwttoken } from '#utils/jwt.js';
+import { cookies } from '#utils/cookies.js';
 &nbsp;
 export const signup = <span class="fstat-no" title="function not covered" >async (req, res, next) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  try {</span>
 <span class="cstat-no" title="statement not covered" >    const validationResult = signupSchema.safeParse(req.body);</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    if(!validationResult.success) {</span>
+<span class="cstat-no" title="statement not covered" >    if (!validationResult.success) {</span>
 <span class="cstat-no" title="statement not covered" >      return res.status(400).json({</span>
 <span class="cstat-no" title="statement not covered" >        error: 'Validation failed',</span>
-<span class="cstat-no" title="statement not covered" >        details: formatValidationError(validationResult.error)</span>
+<span class="cstat-no" title="statement not covered" >        details: formatValidationError(validationResult.error),</span>
 <span class="cstat-no" title="statement not covered" >      });</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -273,7 +301,11 @@ export const signup = <span class="fstat-no" title="function not covered" >async
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    const user = await createUser({ name, email, password, role });</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    const token = jwttoken.sign({ id: user.id, email: user.email, role: user.role });</span>
+<span class="cstat-no" title="statement not covered" >    const token = jwttoken.sign({</span>
+<span class="cstat-no" title="statement not covered" >      id: user.id,</span>
+<span class="cstat-no" title="statement not covered" >      email: user.email,</span>
+<span class="cstat-no" title="statement not covered" >      role: user.role,</span>
+<span class="cstat-no" title="statement not covered" >    });</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    cookies.set(res, 'token', token);</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -281,13 +313,16 @@ export const signup = <span class="fstat-no" title="function not covered" >async
 <span class="cstat-no" title="statement not covered" >    res.status(201).json({</span>
 <span class="cstat-no" title="statement not covered" >      message: 'User registered',</span>
 <span class="cstat-no" title="statement not covered" >      user: {</span>
-<span class="cstat-no" title="statement not covered" >        id: user.id, name: user.name, email: user.email, role: user.role</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >        id: user.id,</span>
+<span class="cstat-no" title="statement not covered" >        name: user.name,</span>
+<span class="cstat-no" title="statement not covered" >        email: user.email,</span>
+<span class="cstat-no" title="statement not covered" >        role: user.role,</span>
+<span class="cstat-no" title="statement not covered" >      },</span>
 <span class="cstat-no" title="statement not covered" >    });</span>
 <span class="cstat-no" title="statement not covered" >  } catch (e) {</span>
 <span class="cstat-no" title="statement not covered" >    logger.error('Signup error', e);</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    if(e.message === 'User with this email already exists') {</span>
+<span class="cstat-no" title="statement not covered" >    if (e.message === 'User with this email already exists') {</span>
 <span class="cstat-no" title="statement not covered" >      return res.status(409).json({ error: 'Email already exist' });</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -302,7 +337,7 @@ export const signIn = <span class="fstat-no" title="function not covered" >async
 <span class="cstat-no" title="statement not covered" >    if (!validationResult.success) {</span>
 <span class="cstat-no" title="statement not covered" >      return res.status(400).json({</span>
 <span class="cstat-no" title="statement not covered" >        error: 'Validation failed',</span>
-<span class="cstat-no" title="statement not covered" >        details: formatValidationError(validationResult.error)</span>
+<span class="cstat-no" title="statement not covered" >        details: formatValidationError(validationResult.error),</span>
 <span class="cstat-no" title="statement not covered" >      });</span>
 <span class="cstat-no" title="statement not covered" >    }</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -310,7 +345,11 @@ export const signIn = <span class="fstat-no" title="function not covered" >async
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    const user = await authenticateUser({ email, password });</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    const token = jwttoken.sign({ id: user.id, email: user.email, role: user.role });</span>
+<span class="cstat-no" title="statement not covered" >    const token = jwttoken.sign({</span>
+<span class="cstat-no" title="statement not covered" >      id: user.id,</span>
+<span class="cstat-no" title="statement not covered" >      email: user.email,</span>
+<span class="cstat-no" title="statement not covered" >      role: user.role,</span>
+<span class="cstat-no" title="statement not covered" >    });</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    cookies.set(res, 'token', token);</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -318,8 +357,11 @@ export const signIn = <span class="fstat-no" title="function not covered" >async
 <span class="cstat-no" title="statement not covered" >    res.status(200).json({</span>
 <span class="cstat-no" title="statement not covered" >      message: 'User signed in successfully',</span>
 <span class="cstat-no" title="statement not covered" >      user: {</span>
-<span class="cstat-no" title="statement not covered" >        id: user.id, name: user.name, email: user.email, role: user.role</span>
-<span class="cstat-no" title="statement not covered" >      }</span>
+<span class="cstat-no" title="statement not covered" >        id: user.id,</span>
+<span class="cstat-no" title="statement not covered" >        name: user.name,</span>
+<span class="cstat-no" title="statement not covered" >        email: user.email,</span>
+<span class="cstat-no" title="statement not covered" >        role: user.role,</span>
+<span class="cstat-no" title="statement not covered" >      },</span>
 <span class="cstat-no" title="statement not covered" >    });</span>
 <span class="cstat-no" title="statement not covered" >  } catch (e) {</span>
 <span class="cstat-no" title="statement not covered" >    logger.error('Sign in error', e);</span>
@@ -335,10 +377,10 @@ export const signIn = <span class="fstat-no" title="function not covered" >async
 export const signOut = <span class="fstat-no" title="function not covered" >async (req, res, next) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  try {</span>
 <span class="cstat-no" title="statement not covered" >    cookies.clear(res, 'token');</span>
-<span class="cstat-no" title="statement not covered" >    </span>
+<span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >    logger.info('User signed out successfully');</span>
 <span class="cstat-no" title="statement not covered" >    res.status(200).json({</span>
-<span class="cstat-no" title="statement not covered" >      message: 'User signed out successfully'</span>
+<span class="cstat-no" title="statement not covered" >      message: 'User signed out successfully',</span>
 <span class="cstat-no" title="statement not covered" >    });</span>
 <span class="cstat-no" title="statement not covered" >  } catch (e) {</span>
 <span class="cstat-no" title="statement not covered" >    logger.error('Sign out error', e);</span>
@@ -352,7 +394,7 @@ export const signOut = <span class="fstat-no" title="function not covered" >asyn
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-09-08T12:23:29.550Z
+                at 2026-01-27T18:40:35.670Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
