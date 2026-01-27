@@ -7,6 +7,7 @@ Quick commands for common Docker operations with the Acquisitions API.
 ## 🏃 Quick Start
 
 ### Development (Neon Local)
+
 ```bash
 # Start everything
 docker-compose -f docker-compose.dev.yml up --build
@@ -25,6 +26,7 @@ docker-compose -f docker-compose.dev.yml down
 ```
 
 ### Production (Neon Cloud)
+
 ```bash
 # Start in production mode
 docker-compose -f docker-compose.prod.yml up -d --build
@@ -44,6 +46,7 @@ docker-compose -f docker-compose.prod.yml down
 ## 📝 Common Operations
 
 ### Logs
+
 ```bash
 # Follow all logs
 docker-compose -f docker-compose.dev.yml logs -f
@@ -59,6 +62,7 @@ docker-compose -f docker-compose.dev.yml logs --since 2026-01-27T03:00:00
 ```
 
 ### Restart Services
+
 ```bash
 # Restart app only
 docker-compose -f docker-compose.dev.yml restart app
@@ -68,6 +72,7 @@ docker-compose -f docker-compose.dev.yml restart
 ```
 
 ### Shell Access
+
 ```bash
 # Open shell in app container
 docker-compose -f docker-compose.dev.yml exec app sh
@@ -80,6 +85,7 @@ docker-compose -f docker-compose.dev.yml exec app npm run lint
 ```
 
 ### Database Operations
+
 ```bash
 # Generate migrations
 docker-compose -f docker-compose.dev.yml exec app npm run db:generate
@@ -95,6 +101,7 @@ docker-compose -f docker-compose.dev.yml exec app npx drizzle-kit push
 ```
 
 ### Clean Up
+
 ```bash
 # Stop and remove containers (keeps volumes)
 docker-compose -f docker-compose.dev.yml down
@@ -111,6 +118,7 @@ docker system prune -a --volumes
 ## 🔍 Debugging
 
 ### Check Status
+
 ```bash
 # List running containers
 docker-compose -f docker-compose.dev.yml ps
@@ -123,6 +131,7 @@ docker inspect acquisitions-app-dev
 ```
 
 ### Health Checks
+
 ```bash
 # Test health endpoint
 curl http://localhost:3000/health
@@ -132,6 +141,7 @@ docker inspect --format='{{.State.Health.Status}}' acquisitions-app-dev
 ```
 
 ### Network Debugging
+
 ```bash
 # Test connectivity between containers
 docker-compose -f docker-compose.dev.yml exec app ping neon-local
@@ -147,6 +157,7 @@ docker network inspect acquisitions-dev
 ### Port Conflicts
 
 **Windows:**
+
 ```powershell
 # Find process on port 3000
 netstat -ano | findstr :3000
@@ -156,12 +167,14 @@ taskkill /PID <process_id> /F
 ```
 
 **Linux/Mac:**
+
 ```bash
 # Find and kill process
 lsof -ti:3000 | xargs kill -9
 ```
 
 ### Cannot Connect to Database
+
 ```bash
 # Check Neon Local is healthy
 docker-compose -f docker-compose.dev.yml exec neon-local pg_isready
@@ -174,6 +187,7 @@ docker-compose -f docker-compose.dev.yml restart neon-local
 ```
 
 ### Module Not Found
+
 ```bash
 # Rebuild without cache
 docker-compose -f docker-compose.dev.yml build --no-cache app
@@ -184,6 +198,7 @@ docker-compose -f docker-compose.dev.yml up --build
 ```
 
 ### Migrations Fail
+
 ```bash
 # Check database connection
 docker-compose -f docker-compose.dev.yml exec app node -e "require('./src/config/database.js')"
@@ -197,6 +212,7 @@ docker-compose -f docker-compose.dev.yml exec app npx drizzle-kit push
 ## 📊 Monitoring
 
 ### Resource Usage
+
 ```bash
 # Live resource stats
 docker stats acquisitions-app-dev acquisitions-neon-local
@@ -206,6 +222,7 @@ docker stats --no-stream
 ```
 
 ### Health Monitoring
+
 ```bash
 # Continuous health checks
 watch -n 5 'curl -s http://localhost:3000/health | jq'
@@ -219,6 +236,7 @@ docker inspect --format='{{json .State.Health}}' acquisitions-app-dev | jq
 ## 🧪 Testing
 
 ### Run Tests
+
 ```bash
 # All tests
 docker-compose -f docker-compose.dev.yml exec app npm test
@@ -231,6 +249,7 @@ docker-compose -f docker-compose.dev.yml exec app npm test -- --watch
 ```
 
 ### API Testing
+
 ```bash
 # Sign up
 curl -X POST http://localhost:3000/api/auth/sign-up \
@@ -252,6 +271,7 @@ curl http://localhost:3000/api/users -b cookies.txt
 ## 🔐 Security
 
 ### Update Secrets
+
 ```bash
 # Generate new JWT secret
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -262,6 +282,7 @@ docker-compose -f docker-compose.prod.yml up -d --build
 ```
 
 ### Check Security
+
 ```bash
 # Verify non-root user
 docker-compose -f docker-compose.dev.yml exec app whoami
@@ -275,6 +296,7 @@ docker port acquisitions-app-dev
 ## 📦 Backup & Restore
 
 ### Database Backup (Neon Local)
+
 ```bash
 # Backup database
 docker-compose -f docker-compose.dev.yml exec neon-local pg_dump -U postgres main > backup.sql
@@ -284,6 +306,7 @@ docker-compose -f docker-compose.dev.yml exec -T neon-local psql -U postgres mai
 ```
 
 ### Volume Backup
+
 ```bash
 # Backup logs volume
 docker run --rm -v acquisitions_logs:/data -v $(pwd):/backup alpine tar czf /backup/logs-backup.tar.gz /data
@@ -297,6 +320,7 @@ docker run --rm -v acquisitions_logs:/data -v $(pwd):/backup alpine tar xzf /bac
 ## 🎯 Production Deployment
 
 ### Pre-Deployment Checklist
+
 - [ ] Update `.env.production` with real credentials
 - [ ] Generate strong JWT_SECRET
 - [ ] Test migrations on staging
@@ -305,6 +329,7 @@ docker run --rm -v acquisitions_logs:/data -v $(pwd):/backup alpine tar xzf /bac
 - [ ] Setup monitoring
 
 ### Deploy
+
 ```bash
 # Pull latest code
 git pull origin main
@@ -323,6 +348,7 @@ curl http://localhost:3000/health
 ```
 
 ### Zero-Downtime Deployment
+
 ```bash
 # Scale up new version
 docker-compose -f docker-compose.prod.yml up -d --scale app=2 --no-recreate

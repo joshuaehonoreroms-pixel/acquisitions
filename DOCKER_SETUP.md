@@ -29,6 +29,7 @@ Complete guide for running the Acquisitions API with Docker in **development** (
 ## Architecture Overview
 
 ### Development (Neon Local)
+
 ```
 ┌──────────────────────────────────────┐
 │     docker-compose.dev.yml           │
@@ -42,6 +43,7 @@ Complete guide for running the Acquisitions API with Docker in **development** (
 ```
 
 ### Production (Neon Cloud)
+
 ```
 ┌──────────────────────────────────────┐
 │     docker-compose.prod.yml          │
@@ -65,6 +67,7 @@ Complete guide for running the Acquisitions API with Docker in **development** (
 ## Quick Start
 
 ### Development
+
 ```bash
 # Start with Neon Local
 docker-compose -f docker-compose.dev.yml up --build
@@ -76,6 +79,7 @@ docker-compose -f docker-compose.dev.yml exec app npm run db:migrate
 ```
 
 ### Production
+
 ```bash
 # Start with Neon Cloud
 docker-compose -f docker-compose.prod.yml up --build -d
@@ -93,6 +97,7 @@ docker-compose -f docker-compose.prod.yml exec app npm run db:migrate
 ### What is Neon Local?
 
 **Neon Local** is a Docker container that provides a local PostgreSQL database with Neon-like features:
+
 - ✅ Fast local development
 - ✅ No cloud dependencies
 - ✅ Database branching support
@@ -103,6 +108,7 @@ Learn more: [Neon Local Docs](https://neon.com/docs/local/neon-local)
 ### Step-by-Step Setup
 
 #### 1. Clone Repository
+
 ```bash
 git clone https://github.com/adrianhajdin/acquisitions.git
 cd acquisitions
@@ -140,6 +146,7 @@ docker-compose -f docker-compose.dev.yml up -d --build
 ```
 
 **What happens:**
+
 1. Neon Local container starts on port `5432`
 2. Waits for Neon Local health check to pass
 3. App container starts and connects to Neon Local
@@ -244,6 +251,7 @@ Copy the output to `JWT_SECRET` in `.env.production`.
 #### 4. Run Migrations (Before Starting App)
 
 Option A - From your machine:
+
 ```bash
 # Temporarily set production DATABASE_URL
 $env:DATABASE_URL="your-neon-cloud-url"
@@ -251,6 +259,7 @@ npm run db:migrate
 ```
 
 Option B - From Docker container (after starting):
+
 ```bash
 docker-compose -f docker-compose.prod.yml exec app npm run db:migrate
 ```
@@ -266,6 +275,7 @@ docker-compose -f docker-compose.prod.yml logs -f
 ```
 
 **What happens:**
+
 1. Production-optimized Docker image is built
 2. App connects to Neon Cloud database
 3. Health checks monitor app status
@@ -285,6 +295,7 @@ docker stats acquisitions-app-prod
 ```
 
 Expected health response:
+
 ```json
 {
   "status": "OK",
@@ -314,22 +325,24 @@ docker-compose -f docker-compose.prod.yml down
 
 ### Complete Reference
 
-| Variable | Dev Value | Prod Value | Description |
-|----------|-----------|------------|-------------|
-| `NODE_ENV` | `development` | `production` | Runtime environment |
-| `PORT` | `3000` | `3000` | HTTP server port |
-| `LOG_LEVEL` | `debug` | `info` | Winston log verbosity |
-| `DATABASE_URL` | Neon Local | Neon Cloud | PostgreSQL connection |
-| `USE_LOCAL_NEON` | `true` | `false` | Enable Neon Local proxy |
-| `JWT_SECRET` | Dev key | Secure random | JWT signing key |
-| `ARCJET_KEY` | Your key | Your key | API security service |
+| Variable         | Dev Value     | Prod Value    | Description             |
+| ---------------- | ------------- | ------------- | ----------------------- |
+| `NODE_ENV`       | `development` | `production`  | Runtime environment     |
+| `PORT`           | `3000`        | `3000`        | HTTP server port        |
+| `LOG_LEVEL`      | `debug`       | `info`        | Winston log verbosity   |
+| `DATABASE_URL`   | Neon Local    | Neon Cloud    | PostgreSQL connection   |
+| `USE_LOCAL_NEON` | `true`        | `false`       | Enable Neon Local proxy |
+| `JWT_SECRET`     | Dev key       | Secure random | JWT signing key         |
+| `ARCJET_KEY`     | Your key      | Your key      | API security service    |
 
 ### Database URL Formats
 
 **Development (Neon Local):**
+
 ```
 postgres://postgres:postgres@neon-local:5432/main
 ```
+
 - Host: `neon-local` (Docker service name)
 - Port: `5432`
 - User: `postgres`
@@ -337,9 +350,11 @@ postgres://postgres:postgres@neon-local:5432/main
 - Database: `main`
 
 **Production (Neon Cloud):**
+
 ```
 postgresql://user:password@ep-xxx.region.aws.neon.tech/dbname?sslmode=require
 ```
+
 - Host: Neon serverless endpoint
 - SSL: Required
 - Connection pooling: Enabled by default
@@ -351,6 +366,7 @@ postgresql://user:password@ep-xxx.region.aws.neon.tech/dbname?sslmode=require
 ### Using Drizzle ORM
 
 #### Generate Migration
+
 ```bash
 # Development
 docker-compose -f docker-compose.dev.yml exec app npm run db:generate
@@ -362,6 +378,7 @@ docker-compose -f docker-compose.prod.yml exec app npm run db:generate
 This creates SQL migration files in `drizzle/` based on schema changes in `src/models/`.
 
 #### Apply Migration
+
 ```bash
 # Development
 docker-compose -f docker-compose.dev.yml exec app npm run db:migrate
@@ -371,6 +388,7 @@ docker-compose -f docker-compose.prod.yml exec app npm run db:migrate
 ```
 
 #### Push Schema Directly (Dev Only)
+
 ```bash
 # Skip migration files, push schema directly
 docker-compose -f docker-compose.dev.yml exec app npx drizzle-kit push
@@ -398,11 +416,13 @@ docker-compose -f docker-compose.prod.yml exec app npm run db:studio
 ### Issue: "Cannot connect to neon-local"
 
 **Symptoms:**
+
 ```
 Error: connect ECONNREFUSED neon-local:5432
 ```
 
 **Solutions:**
+
 ```bash
 # 1. Check if Neon Local is running
 docker-compose -f docker-compose.dev.yml ps
@@ -421,6 +441,7 @@ docker-compose -f docker-compose.dev.yml up --build
 ### Issue: "Port already in use"
 
 **Symptoms:**
+
 ```
 Error: bind: address already in use
 ```
@@ -428,6 +449,7 @@ Error: bind: address already in use
 **Solutions:**
 
 Windows:
+
 ```powershell
 # Find process using port 3000
 netstat -ano | findstr :3000
@@ -437,12 +459,14 @@ taskkill /PID <process_id> /F
 ```
 
 Linux/Mac:
+
 ```bash
 # Find and kill process
 lsof -ti:3000 | xargs kill -9
 ```
 
 Or change port in `.env`:
+
 ```env
 PORT=3001
 ```
@@ -450,11 +474,13 @@ PORT=3001
 ### Issue: "Database migrations fail"
 
 **Symptoms:**
+
 ```
 Error: relation "users" does not exist
 ```
 
 **Solutions:**
+
 ```bash
 # 1. Verify database connection
 docker-compose -f docker-compose.dev.yml exec app node -e "require('./src/config/database.js')"
@@ -475,11 +501,13 @@ docker-compose -f docker-compose.dev.yml exec app npx drizzle-kit push
 ### Issue: "Module not found" errors
 
 **Symptoms:**
+
 ```
 Error: Cannot find module '@config/logger.js'
 ```
 
 **Solutions:**
+
 ```bash
 # Rebuild without cache
 docker-compose -f docker-compose.dev.yml build --no-cache
@@ -492,11 +520,13 @@ docker-compose -f docker-compose.dev.yml up --build
 ### Issue: Production app can't connect to Neon Cloud
 
 **Symptoms:**
+
 ```
 Error: getaddrinfo ENOTFOUND
 ```
 
 **Checklist:**
+
 1. ✅ Verify `DATABASE_URL` in `.env.production`
 2. ✅ Confirm `USE_LOCAL_NEON=false`
 3. ✅ Check Neon project is active
@@ -513,6 +543,7 @@ Error: getaddrinfo ENOTFOUND
 ### Development
 
 ✅ **Do:**
+
 - Use Neon Local for fast iterations
 - Enable debug logging
 - Mount source code for hot reload
@@ -521,6 +552,7 @@ Error: getaddrinfo ENOTFOUND
 - Use `docker-compose down -v` for clean slate
 
 ❌ **Don't:**
+
 - Use production database in development
 - Commit `.env` files with real credentials
 - Skip migrations
@@ -529,6 +561,7 @@ Error: getaddrinfo ENOTFOUND
 ### Production
 
 ✅ **Do:**
+
 - Use strong JWT secrets (32+ characters, random)
 - Set resource limits (memory, CPU)
 - Enable health checks
@@ -540,6 +573,7 @@ Error: getaddrinfo ENOTFOUND
 - Set `NODE_ENV=production`
 
 ❌ **Don't:**
+
 - Commit `.env.production` to Git
 - Use default passwords
 - Disable health checks
@@ -648,6 +682,7 @@ curl http://localhost:3000/health
 ```
 
 Expected:
+
 ```json
 {
   "status": "OK",
@@ -704,10 +739,10 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Create .env.production
         run: |
           echo "NODE_ENV=production" >> .env.production
@@ -715,16 +750,16 @@ jobs:
           echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> .env.production
           echo "ARCJET_KEY=${{ secrets.ARCJET_KEY }}" >> .env.production
           echo "USE_LOCAL_NEON=false" >> .env.production
-      
+
       - name: Build production image
         run: docker-compose -f docker-compose.prod.yml build
-      
+
       - name: Run migrations
         run: docker-compose -f docker-compose.prod.yml run --rm app npm run db:migrate
-      
+
       - name: Start production
         run: docker-compose -f docker-compose.prod.yml up -d
-      
+
       - name: Health check
         run: |
           sleep 10

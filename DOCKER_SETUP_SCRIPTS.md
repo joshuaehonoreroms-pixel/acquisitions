@@ -7,6 +7,7 @@ This document explains the setup scripts available for quickly configuring your 
 ## 📜 Available Scripts
 
 ### 1. `setup-docker.sh` (Bash - Linux/Mac/Git Bash)
+
 ### 2. `setup-docker.ps1` (PowerShell - Windows)
 
 Both scripts perform the same tasks but are optimized for their respective platforms.
@@ -18,25 +19,30 @@ Both scripts perform the same tasks but are optimized for their respective platf
 The setup script automates the entire Docker environment configuration:
 
 ### ✅ Checks Prerequisites
+
 - Verifies Docker is installed
 - Confirms Docker is running
 - Validates Docker Compose availability
 
 ### ✅ Creates Environment Files
+
 - Generates `.env.development` from `.env.example`
 - Generates `.env.production` from `.env.example`
 - Configures default values for each environment
 
 ### ✅ Sets Up Directories
+
 - Creates `.neon_local/` for Neon Local data
 - Creates `logs/` for application logs
 - Updates `.gitignore` to exclude these directories
 
 ### ✅ Prepares Docker Images
+
 - Pulls `neondatabase/neon_local:latest` image
 - Builds your application Docker image
 
 ### ✅ Initializes Database
+
 - Starts containers temporarily
 - Waits for Neon Local to be healthy
 - Runs database migrations
@@ -49,16 +55,19 @@ The setup script automates the entire Docker environment configuration:
 ### On Windows (PowerShell)
 
 **Option 1: Using npm (Recommended)**
+
 ```powershell
 npm run docker:setup:win
 ```
 
 **Option 2: Direct execution**
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File ./setup-docker.ps1
 ```
 
 **Option 3: If you have Git Bash**
+
 ```bash
 bash ./setup-docker.sh
 ```
@@ -66,11 +75,13 @@ bash ./setup-docker.sh
 ### On Linux/Mac
 
 **Option 1: Using npm**
+
 ```bash
 npm run docker:setup
 ```
 
 **Option 2: Direct execution**
+
 ```bash
 chmod +x setup-docker.sh
 ./setup-docker.sh
@@ -87,6 +98,7 @@ bash ./setup-docker.sh
 ## 📋 What Happens Step by Step
 
 ### 1. Prerequisites Check
+
 ```
 🐳 Acquisitions API - Docker Setup
 ====================================
@@ -99,6 +111,7 @@ Checking prerequisites...
 ```
 
 ### 2. Environment Files
+
 ```
 Setting up environment files...
 
@@ -108,6 +121,7 @@ Setting up environment files...
 ```
 
 ### 3. Directory Setup
+
 ```
 Setting up directories...
 
@@ -118,6 +132,7 @@ Setting up directories...
 ```
 
 ### 4. Docker Images
+
 ```
 Checking Docker images...
 
@@ -126,6 +141,7 @@ Checking Docker images...
 ```
 
 ### 5. Build Application
+
 ```
 Building application Docker image...
 
@@ -134,6 +150,7 @@ Building application Docker image...
 ```
 
 ### 6. Database Setup
+
 ```
 Running database migrations...
 
@@ -146,6 +163,7 @@ Running database migrations...
 ```
 
 ### 7. Completion
+
 ```
 ======================================
 ✓ Docker setup completed successfully!
@@ -196,6 +214,7 @@ After running the setup script:
 ### First Time Setup
 
 The script is **idempotent** - you can run it multiple times safely:
+
 - Existing files won't be overwritten
 - You'll see warnings if files already exist
 - Safe to re-run after failed attempts
@@ -218,6 +237,7 @@ acquisitions/
 ### "Docker is not running"
 
 **Solution:**
+
 1. Start Docker Desktop
 2. Wait for it to fully start (green indicator)
 3. Run the setup script again
@@ -225,11 +245,13 @@ acquisitions/
 ### "Failed to pull Neon Local image"
 
 **Possible causes:**
+
 - No internet connection
 - Docker Hub is down
 - Corporate firewall blocking Docker Hub
 
 **Solution:**
+
 ```bash
 # Try manually
 docker pull neondatabase/neon_local:latest
@@ -241,6 +263,7 @@ docker pull neondatabase/neon_local:latest
 ### "Neon Local failed to start"
 
 **Solution:**
+
 ```bash
 # Clean up and try again
 docker-compose -f docker-compose.dev.yml down -v
@@ -250,10 +273,12 @@ npm run docker:setup:win  # or npm run docker:setup
 ### "Migrations failed"
 
 This is usually OK on first run if:
+
 - No schema changes exist yet
 - Migrations were already applied
 
 **To verify:**
+
 ```bash
 # Check if tables exist
 docker-compose -f docker-compose.dev.yml up -d
@@ -263,11 +288,13 @@ docker-compose -f docker-compose.dev.yml exec neon-local psql -U postgres -d mai
 ### PowerShell Execution Policy Error
 
 **Error:**
+
 ```
 cannot be loaded because running scripts is disabled on this system
 ```
 
 **Solution:**
+
 ```powershell
 # Run with bypass (one-time)
 powershell -ExecutionPolicy Bypass -File ./setup-docker.ps1
@@ -281,6 +308,7 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ## 🎯 After Setup
 
 ### Start Development
+
 ```bash
 # Start with Neon Local
 docker-compose -f docker-compose.dev.yml up
@@ -290,6 +318,7 @@ curl http://localhost:3000/health
 ```
 
 ### Configure Production
+
 ```bash
 # 1. Edit .env.production
 # 2. Add your Neon Cloud URL
